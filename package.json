@@ -1,15 +1,20 @@
 {
   "name": "clawcontrol",
   "version": "1.0.1",
-  "description": "Desktop client for OpenClaw AI assistant",
+  "description": "Desktop client for OpenClaw AI assistant - Linux port",
   "main": "dist-electron/main.js",
-  "author": "ClawControl Team",
+  "author": "dreamofspirals <dreamofspirals@gmail.com>",
   "license": "MIT",
   "scripts": {
     "dev": "npx vite",
     "build": "npx vite build && npx electron-builder",
     "build:win": "npx vite build && npx electron-builder --win",
     "build:mac": "npx vite build && npx electron-builder --mac",
+    "build:linux": "npx vite build && npx electron-builder --linux",
+    "build:linux:appimage": "npx vite build && npx electron-builder --linux AppImage",
+    "build:linux:deb": "npx vite build && npx electron-builder --linux deb",
+    "build:linux:rpm": "npx vite build && npx electron-builder --linux rpm",
+    "build:linux:tar": "npx vite build && npx electron-builder --linux tar.gz",
     "preview": "npx vite preview",
     "electron:dev": "npx vite",
     "test": "npx vitest",
@@ -81,6 +86,26 @@
       ],
       "icon": "build/icon.png",
       "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "tar.gz"
+      ],
+      "icon": "build/icon.png",
+      "category": "Office",
+      "maintainer": "dreamofspirals <dreamofspirals@gmail.com>",
+      "vendor": "dreamofspirals",
+      "synopsis": "Desktop client for OpenClaw AI assistant",
+      "description": "ClawControl is a desktop client for managing and interacting with the OpenClaw AI assistant. Features include node management, browser control, file operations, and more.",
+      "desktop": {
+        "Name": "ClawControl",
+        "Comment": "Desktop client for OpenClaw AI assistant",
+        "Categories": "Office;Network;",
+        "StartupWMClass": "ClawControl"
+      }
     },
     "nsis": {
       "oneClick": false,
